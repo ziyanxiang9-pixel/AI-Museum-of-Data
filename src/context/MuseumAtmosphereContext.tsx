@@ -6,6 +6,7 @@ import {
   useContext,
   useMemo,
   useRef,
+  useState,
   type ReactNode,
 } from "react";
 
@@ -27,6 +28,8 @@ type MuseumAtmosphereContextValue = {
   updatePointer: (clientX: number, clientY: number) => void;
   setMagneticFromElement: (element: HTMLElement | null) => void;
   clearMagnetic: () => void;
+  capturedShards: string[];
+  captureShard: (id: string) => void;
 };
 
 const MuseumAtmosphereContext =
@@ -70,14 +73,22 @@ export function MuseumAtmosphereProvider({ children }: { children: ReactNode }) 
     stateRef.current.magnetic = null;
   }, []);
 
+  const [capturedShards, setCapturedShards] = useState<string[]>([]);
+
+  const captureShard = useCallback((id: string) => {
+    setCapturedShards((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  }, []);
+
   const value = useMemo(
     () => ({
       stateRef,
       updatePointer,
       setMagneticFromElement,
       clearMagnetic,
+      capturedShards,
+      captureShard,
     }),
-    [updatePointer, setMagneticFromElement, clearMagnetic],
+    [updatePointer, setMagneticFromElement, clearMagnetic, capturedShards, captureShard],
   );
 
   return (

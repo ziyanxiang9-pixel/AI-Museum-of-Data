@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
 import { PageTransition } from "@/components/layout/PageTransition";
+import OracleOfData from "@/components/OracleOfData";
+import { GhostShardProvider } from "@/context/GhostShardContext";
+import ShardNotification from "@/components/ShardNotification";
+import GhostHuntHUD from "@/components/GhostHuntHUD";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -38,7 +42,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full overflow-x-hidden">
-        <PageTransition>{children}</PageTransition>
+        <GhostShardProvider>
+          <PageTransition>{children}</PageTransition>
+          <OracleOfData />
+          <GhostHuntHUD />
+          <ShardNotification />
+        </GhostShardProvider>
       </body>
     </html>
   );
